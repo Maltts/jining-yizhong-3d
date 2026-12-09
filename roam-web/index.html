@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>集宁一中 · 霸王河校区</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e4e79'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3E%E4%B8%80%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div id="canvas-wrap" aria-label="集宁一中霸王河校区三维校园漫游"></div>
+
+  <!-- 顶部标题徽标 -->
+  <header id="hud-header">
+    <div class="title-badge">集宁一中 · 霸王河校区</div>
+  </header>
+
+  <!-- 底部操作提示条（文案随控制态动态切换，见 §3 & R7） -->
+  <div id="hud-hint" class="hidden" role="status" aria-live="polite">
+    WASD 移动 · 按住拖拽 转视角 · Shift 疾跑
+  </div>
+
+  <!-- 准星（仅指针锁定态显示） -->
+  <div id="crosshair" class="hidden" aria-hidden="true"></div>
+
+  <!-- 触屏控制区（移动端 / 触屏自动显现） -->
+  <div id="touch-controls" class="hidden" aria-label="触屏移动控制">
+    <div class="dpad" id="touch-dpad">
+      <button type="button" class="dpad-btn dpad-up" data-dir="forward" aria-label="前进">▲</button>
+      <button type="button" class="dpad-btn dpad-left" data-dir="left" aria-label="左移">◀</button>
+      <button type="button" class="dpad-btn dpad-center" id="btn-sprint" aria-label="切换疾跑">跑</button>
+      <button type="button" class="dpad-btn dpad-right" data-dir="right" aria-label="右移">▶</button>
+      <button type="button" class="dpad-btn dpad-down" data-dir="backward" aria-label="后退">▼</button>
+    </div>
+  </div>
+
+  <!-- 加载与一键进入遮罩 -->
+  <div id="overlay">
+    <div class="overlay-card">
+      <h1>集宁一中 · 霸王河校区</h1>
+      <p class="subtitle">三维校园第一人称漫游</p>
+
+      <div id="loading-box">
+        <div class="progress-track">
+          <div id="progress-fill"></div>
+        </div>
+        <div id="loading-text">正在加载校园模型… 0%</div>
+      </div>
+
+      <div id="error-box" class="hidden" role="alert">
+        <div class="error-title">加载失败</div>
+        <p id="error-message"></p>
+        <button type="button" id="btn-retry" class="primary-btn">重新加载</button>
+      </div>
+
+      <div id="ready-box" class="hidden">
+        <button type="button" id="btn-enter" class="primary-btn">点击进入校园漫游</button>
+        <p class="ready-tips">
+          桌面端：WASD / 方向键移动 · 鼠标转视角 · Shift 疾跑<br />
+          触屏端：单指拖拽转视角 · 左下方向键移动
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 校友公告弹窗（游戏公告式，进站即弹） -->
+  <style>
+    #announce-mask{position:fixed;inset:0;z-index:9999;background:rgba(8,12,22,.74);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
+    #announce-panel{max-width:700px;width:100%;max-height:88vh;overflow-y:auto;background:linear-gradient(160deg,#16283f,#0e1a2c);border:2px solid #d9a441;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(217,164,65,.25);padding:34px 38px 30px;box-sizing:border-box;color:#f2f5f9;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+    #announce-panel h2{margin:0 0 6px;font-size:34px;font-weight:800;letter-spacing:2px;color:#f5c65c;text-align:center}
+    #announce-panel .ann-sub{text-align:center;color:#9db8d6;font-size:16px;margin:0 0 20px;letter-spacing:4px}
+    #announce-panel p{font-size:19px;line-height:1.95;margin:0 0 16px;text-align:justify}
+    #announce-panel .hl{color:#f5c65c;font-weight:700}
+    #announce-panel .mail{color:#7cc4ff;font-weight:700;white-space:nowrap}
+    #announce-btn{display:block;margin:24px auto 4px;padding:14px 58px;font-size:21px;font-weight:800;letter-spacing:3px;color:#23180a;background:linear-gradient(180deg,#ffd97a,#e8ab3c);border:none;border-radius:10px;cursor:pointer;box-shadow:0 6px 18px rgba(232,171,60,.35)}
+    #announce-btn:hover{filter:brightness(1.07)}
+    @media (max-width:640px){#announce-panel{padding:24px 20px 20px}#announce-panel h2{font-size:26px}#announce-panel p{font-size:17px}}
+  </style>
+  <div id="announce-mask">
+    <div id="announce-panel" role="dialog" aria-label="致各位校友公告">
+      <h2>致各位校友</h2>
+      <p class="ann-sub">— 公 告 —</p>
+      <p>我是 <span class="hl">Maltt</span>，一名集宁一中校友。欢迎来到霸王河校区 3D 模型预览版。</p>
+      <p>受限于一个人的能力和精力，这个模型还有很多细节没有处理到位；加上学校原始数据和实景照片的欠缺，一些地方的建模还不够精准。</p>
+      <p>所以，我决定把这个项目<span class="hl">完全开源</span>（GitHub 账号：<span class="hl">Maltts</span>），诚邀各位校友一起参与、共同完善。如果你有好的想法，或者手头有任何校园的照片和资料，都非常欢迎联系我：<span class="mail">2075500364@qq.com</span></p>
+      <p>感谢每一位愿意为它出一份力的校友。</p>
+      <button type="button" id="announce-btn">进入校园</button>
+    </div>
+  </div>
+  <script>
+    document.getElementById('announce-btn').addEventListener('click', function () {
+      document.getElementById('announce-mask').style.display = 'none';
+    });
+  </script>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
