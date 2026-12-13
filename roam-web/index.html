@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>集宁一中 · 霸王河校区</title>
+  <meta property="og:title" content="集宁一中 · 霸王河校区 — 3D 校园漫游" />
+  <meta property="og:description" content="在浏览器里走进集宁一中霸王河校区，切换春夏秋冬与晴雨雪夜，自由漫游校门、广场与钟楼。" />
+  <meta property="og:image" content="https://maltt.cn/og-cover.jpg" />
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231e4e79'/%3E%3Ctext x='16' y='22' font-size='17' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23ffffff'%3E%E4%B8%80%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./css/style.css" />
 </head>
@@ -34,65 +37,59 @@
     </div>
   </div>
 
-  <!-- 加载与一键进入遮罩 -->
   <div id="overlay">
-    <div class="overlay-card">
-      <h1>集宁一中 · 霸王河校区</h1>
-      <p class="subtitle">三维校园第一人称漫游</p>
-
+    <section class="overlay-card" role="dialog" aria-labelledby="welcome">
+      <span class="overline">集宁一中　/　霸王河校区</span>
+      <h1 id="welcome">致各位校友</h1>
+      <p>我是 <strong>Maltt</strong>，一名集宁一中校友。欢迎来到霸王河校区 3D 模型预览版。</p>
+      <p>受限于一个人的能力和精力，这个模型还有很多细节没有处理到位；加上学校原始数据和实景照片的欠缺，一些地方的建模还不够精准。</p>
+      <p>所以，我决定把这个项目<strong>完全开源</strong>（GitHub 账号：<a href="https://github.com/Maltts" target="_blank" rel="noopener noreferrer">Maltts</a>），诚邀各位校友一起参与、共同完善。如果你有好的想法，或者手头有任何校园的照片和资料，都非常欢迎联系我：<a href="mailto:2075500364@qq.com">2075500364@qq.com</a></p>
+      <p>感谢每一位愿意为它出一份力的校友。</p>
       <div id="loading-box">
-        <div class="progress-track">
-          <div id="progress-fill"></div>
-        </div>
-        <div id="loading-text">正在加载校园模型… 0%</div>
+        <div class="progress-track" role="progressbar" aria-label="校园加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div id="progress-fill"></div></div>
+        <div id="loading-text" aria-live="polite">正在加载校园模型… 0%</div>
       </div>
-
       <div id="error-box" class="hidden" role="alert">
-        <div class="error-title">加载失败</div>
-        <p id="error-message"></p>
+        <div id="error-message"></div>
         <button type="button" id="btn-retry" class="primary-btn">重新加载</button>
       </div>
-
       <div id="ready-box" class="hidden">
-        <button type="button" id="btn-enter" class="primary-btn">点击进入校园漫游</button>
-        <p class="ready-tips">
-          桌面端：WASD / 方向键移动 · 鼠标转视角 · Shift 疾跑<br />
-          触屏端：单指拖拽转视角 · 左下方向键移动
-        </p>
+        <button type="button" id="btn-enter" class="primary-btn">进入校园 <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+  </div>
+  <button type="button" id="bgm-toggle" aria-label="背景音乐静音" aria-pressed="false" title="静音 / 开启背景音乐">
+    <svg class="icon-sound-on" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+    <svg class="icon-sound-off" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6"/><path d="m16 9 6 6"/></svg>
+  </button>
+  <div id="env-panel" aria-label="四季、天气与时间">
+    <button type="button" id="env-toggle" aria-expanded="true" aria-controls="env-body">
+      <span>校园四季</span><span id="env-summary"></span>
+      <svg aria-hidden="true" viewBox="0 0 14 8" width="12" height="8"><path d="m1 7 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    </button>
+    <div id="env-body">
+      <div class="seasons" role="group" aria-label="季节">
+        <button data-season="spring"><svg viewBox="0 0 24 24"><path d="M12 21v-8M12 16C4 16 3 12 3 8c5 0 9 2 9 8Zm0-4c0-6 3-8 9-9 0 5-2 9-9 9Z"/></svg>春</button>
+        <button data-season="summer"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M2 12h2m16 0h2M12 2v2m0 16v2M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>夏</button>
+        <button data-season="autumn"><svg viewBox="0 0 24 24"><path d="M5 17C0 7 13 9 19 3c3 11-2 19-12 15m-4 3L15 11"/></svg>秋</button>
+        <button data-season="winter"><svg viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 10l4-1-1-4m0 14 1-4-4-1m18-4-4-1 1-4m0 14-1-4 4-1"/></svg>冬</button>
+      </div>
+      <div class="env-row env-weather-row" role="group" aria-label="天气">
+        <button class="env-weather-btn active" data-weather="clear">晴天</button>
+        <button class="env-weather-btn" data-weather="rain">下雨</button>
+        <button class="env-weather-btn" data-weather="snow">下雪</button>
+      </div>
+      <div class="env-row env-time-row">
+        <label for="env-time-slider">时间</label>
+        <input type="range" id="env-time-slider" min="0" max="23.95" step="0.05" value="12" />
+        <span id="env-time-label">12:00</span>
+      </div>
+      <button type="button" id="env-follow">跟随校园时间</button>
+      <div class="env-row spots" role="group" aria-label="快速到达">
+        <button data-spot="gate">校门</button><button data-spot="plaza">钟楼广场</button><button data-spot="avenue">林荫道</button>
       </div>
     </div>
   </div>
-
-  <!-- 校友公告弹窗（游戏公告式，进站即弹） -->
-  <style>
-    #announce-mask{position:fixed;inset:0;z-index:9999;background:rgba(8,12,22,.74);display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box}
-    #announce-panel{max-width:700px;width:100%;max-height:88vh;overflow-y:auto;background:linear-gradient(160deg,#16283f,#0e1a2c);border:2px solid #d9a441;border-radius:14px;box-shadow:0 18px 60px rgba(0,0,0,.6),inset 0 0 0 1px rgba(217,164,65,.25);padding:34px 38px 30px;box-sizing:border-box;color:#f2f5f9;font-family:"PingFang SC","Microsoft YaHei",sans-serif}
-    #announce-panel h2{margin:0 0 6px;font-size:34px;font-weight:800;letter-spacing:2px;color:#f5c65c;text-align:center}
-    #announce-panel .ann-sub{text-align:center;color:#9db8d6;font-size:16px;margin:0 0 20px;letter-spacing:4px}
-    #announce-panel p{font-size:19px;line-height:1.95;margin:0 0 16px;text-align:justify}
-    #announce-panel .hl{color:#f5c65c;font-weight:700}
-    #announce-panel .mail{color:#7cc4ff;font-weight:700;white-space:nowrap}
-    #announce-btn{display:block;margin:24px auto 4px;padding:14px 58px;font-size:21px;font-weight:800;letter-spacing:3px;color:#23180a;background:linear-gradient(180deg,#ffd97a,#e8ab3c);border:none;border-radius:10px;cursor:pointer;box-shadow:0 6px 18px rgba(232,171,60,.35)}
-    #announce-btn:hover{filter:brightness(1.07)}
-    @media (max-width:640px){#announce-panel{padding:24px 20px 20px}#announce-panel h2{font-size:26px}#announce-panel p{font-size:17px}}
-  </style>
-  <div id="announce-mask">
-    <div id="announce-panel" role="dialog" aria-label="致各位校友公告">
-      <h2>致各位校友</h2>
-      <p class="ann-sub">— 公 告 —</p>
-      <p>我是 <span class="hl">Maltt</span>，一名集宁一中校友。欢迎来到霸王河校区 3D 模型预览版。</p>
-      <p>受限于一个人的能力和精力，这个模型还有很多细节没有处理到位；加上学校原始数据和实景照片的欠缺，一些地方的建模还不够精准。</p>
-      <p>所以，我决定把这个项目<span class="hl">完全开源</span>（GitHub 账号：<span class="hl">Maltts</span>），诚邀各位校友一起参与、共同完善。如果你有好的想法，或者手头有任何校园的照片和资料，都非常欢迎联系我：<span class="mail">2075500364@qq.com</span></p>
-      <p>感谢每一位愿意为它出一份力的校友。</p>
-      <button type="button" id="announce-btn">进入校园</button>
-    </div>
-  </div>
-  <script>
-    document.getElementById('announce-btn').addEventListener('click', function () {
-      document.getElementById('announce-mask').style.display = 'none';
-    });
-  </script>
-
   <script type="module" src="./js/main.js"></script>
 </body>
 </html>
