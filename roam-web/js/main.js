@@ -7,7 +7,7 @@ import { MeshoptDecoder } from '../vendor/meshopt_decoder.module.js';
 // 配置常量（严格对齐任务书 012 §3–§6 及修订条款 §R1–§R11）
 // ============================================================================
 const CONFIG = {
-  glbUrl: './assets/campus-web-v12.glb',
+  glbUrl: './assets/campus-web-v11.glb',
   collisionsUrl: './collisions.json',
 
   // §3 & R2: 出生点 (130, 252), 眼高 1.7 m, 面朝大屏正北 (-Z)
@@ -901,7 +901,7 @@ async function initAssets() {
         (err) => {
           reject(
             new Error(
-              `校园模型加载失败，请检查网络或确认 assets/campus-web-v12.glb 可访问。（${err?.message || '未知错误'}）`
+              `校园模型加载失败，请检查网络或确认 assets/campus-web-v11.glb 可访问。（${err?.message || '未知错误'}）`
             )
           );
         }

@@ -1,0 +1,5 @@
+# 仅忽略本地获取的 v11 模型及相应 Blender 备份
+/roam-web/assets/campus-web-v11.glb
+/model/jining-yizhong-repair-v11.blend
+/model/jining-yizhong-repair-v11.blend1
+/jining-yizhong-repair-v11.blend

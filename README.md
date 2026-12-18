@@ -1,27 +1,21 @@
-# 集宁一中 · 霸王河校区 3D 模型（开源共建版）
+# 集宁一中 · 霸王河校区 3D 漫游
 
-**在线漫游：https://maltt.cn**（免安装，打开就能进校园走走）
+Maltt，AI 与 3D 开发者。
 
-## 致各位校友
+[在线漫游](https://maltt.cn) · [下载 v11 模型](https://github.com/Maltts/jining-yizhong-3d/releases/tag/model-v11) · [共建指南](CONTRIBUTING.md) · [问题反馈](https://github.com/Maltts/jining-yizhong-3d/issues)
 
-我是 Maltt，一名集宁一中校友。欢迎来到霸王河校区 3D 模型预览版。
-
-受限于一个人的能力和精力，这个模型还有很多细节没有处理到位；加上学校原始数据和实景照片的欠缺，一些地方的建模还不够精准。
-
-所以，我决定把这个项目完全开源，诚邀各位校友一起参与、共同完善。如果你有好的想法，或者手头有任何校园的照片和资料，都非常欢迎联系我：2075500364@qq.com。
-
-感谢每一位愿意为它出一份力的校友。
+本仓提供校园漫游网页和建模资料。尺寸和细节仍有待核实，欢迎通过 Issue 提交可公开的纠错依据。请先移除个人信息、可识别的人脸和照片定位数据。
 
 ## 仓库里有什么
 
-- `roam-web/` — 网页漫游全套源码（就是 maltt.cn 正在运行的版本）：页面、脚本、样式、碰撞数据。模型文件 `campus-web-v11.glb` 体积较大，放在本仓的 **Releases** 里，下载后放进 `roam-web/assets/` 即可。
-- `model/` — 建模源文件说明；主文件 `jining-yizhong-repair-v11.blend`（Blender）同样放在 Releases 里。
+- `roam-web/` — v11 漫游网页源码：页面、脚本、样式、碰撞数据。模型文件 `campus-web-v11.glb` 体积较大，放在本仓的 [model-v11](https://github.com/Maltts/jining-yizhong-3d/releases/tag/model-v11) 里，下载后放进 `roam-web/assets/` 即可。
+- `model/` — 建模源文件说明；主文件 `jining-yizhong-repair-v11.blend`（Blender）与贴图一起打包在同一发布页。
 - `docs/` — 建筑档案卡、校门区尺寸台账、素材总目录：每栋建筑的已证尺寸、证据来源与可信等级，纠错和续建都以这套台账为准。
 - `CONTRIBUTING.md` — 参与指南：最缺的照片清单、纠错规则、建模协作方式。
 
 ## 本地运行漫游页
 
-1. 从 Releases 下载 `campus-web-v11.glb`，放进 `roam-web/assets/`。
+1. 从 [model-v11](https://github.com/Maltts/jining-yizhong-3d/releases/tag/model-v11) 下载 `campus-web-v11.glb`，放进 `roam-web/assets/`。
 2. 在 `roam-web/` 目录起一个静态服务器，例如 `npx serve .` 或 `python3 -m http.server`。
 3. 浏览器打开即可：WASD / 方向键移动，鼠标转视角，Shift 疾跑；手机端有触屏方向键。
 
@@ -35,8 +29,8 @@
 
 ## 授权
 
-本项目采用 **CC BY-NC-SA 4.0**（署名 — 非商业性使用 — 相同方式共享），全文见 `LICENSE`。模型中个别构件（如立像）由 AI 建模工具生成、本身为非商业授权，故全仓不采用商业友好的开源协议，敬请理解。
+本项目采用 **CC BY-NC-SA 4.0**（署名 — 非商业性使用 — 相同方式共享），全文见 `LICENSE`。模型中个别构件（如立像）由 AI 建模工具生成、本身为非商业授权，请遵守相关素材的授权范围。
 
-## 联系
+## 版本核对
 
-Maltt · 2075500364@qq.com · 在线漫游 https://maltt.cn
+本仓 main 使用 v11 GLB 与配套的 `roam-web/collisions.json`（2,629 个碰撞框）。二者需要配套使用。下载模型的 SHA-256 见 [资源说明](roam-web/assets/README.md)。编辑源文件见 [建模说明](model/README.md)。
