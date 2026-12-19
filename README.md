@@ -1,8 +1,12 @@
 # 集宁一中 · 霸王河校区 3D 漫游
 
-Maltt，AI 与 3D 开发者。
+照着校园照片一栋一栋建的 3D 校园，浏览器打开就能逛，不用下载。
 
-[在线漫游](https://maltt.cn) · [下载 v11 模型](https://github.com/Maltts/jining-yizhong-3d/releases/tag/model-v11) · [共建指南](CONTRIBUTING.md) · [问题反馈](https://github.com/Maltts/jining-yizhong-3d/issues)
+[在线漫游 maltt.cn/school](https://maltt.cn/school) · [下载 v11 模型](https://github.com/Maltts/jining-yizhong-3d/releases/tag/model-v11) · [共建指南](CONTRIBUTING.md) · [问题反馈](https://github.com/Maltts/jining-yizhong-3d/issues)
+
+逛完觉得有意思，点个 Star 就是对我最大的支持；发现建错的地方，欢迎提 Issue 附照片纠正。
+
+Maltt，AI 与 3D 开发者。
 
 本仓提供校园漫游网页和建模资料。尺寸和细节仍有待核实，欢迎通过 Issue 提交可公开的纠错依据。请先移除个人信息、可识别的人脸和照片定位数据。
 
